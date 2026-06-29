@@ -14,6 +14,7 @@ from typing import Any
 
 import ollama
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
 MODEL_NAME = "llama3.2:3b"
@@ -113,6 +114,13 @@ def generate_quiz_question(step: int) -> QuizQuestionOut:
 
 
 app = FastAPI(title="Holiday Quiz API", version="0.1.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.post("/api/quiz/question", response_model=QuizQuestionOut)
