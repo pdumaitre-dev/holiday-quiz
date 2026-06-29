@@ -1,8 +1,10 @@
 /**
- * Shared contract for question providers. Stub lives in `../stub/getNextQuestion`;
- * a future local LLM adapter can implement the same surface without UI changes.
+ * Shared contract for question providers. Stub: `../stub/getNextQuestion`;
+ * local LLM: POST `/api/quiz/question` (see `server/main.py`).
  */
 export type AnswerIndex = 0 | 1 | 2 | 3;
+
+export type QuestionDataSource = "stub" | "llm";
 
 export type QuizQuestion = {
   id: string;
